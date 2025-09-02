@@ -1,0 +1,75 @@
+<?php
+if(isset($message)){
+   foreach($message as $message){
+      echo '
+      <div class="message">
+         <span>'.$message.'</span>
+         <i class="fas fa-times" onclick="this.parentElement.remove();"></i>
+      </div>
+      ';
+   }
+}
+?>
+
+<header class="header">
+
+   <section class="flex">
+
+      <a href="home.php" class="logo">Cemilku</a>
+
+      <nav class="navbar">
+         <a href="home.php">Home</a>
+         <a href="about.php">About</a>
+         <a href="menu.php">Menu</a>
+         <a href="orders.php">Order</a>
+         <a href="contact.php">Kontak</a>
+      </nav>
+      <form action="search.php" method="post" enctype="multipart/form-data">
+         
+      <div class="icons">
+      
+         <?php
+            $count_cart_items = $conn->prepare("SELECT * FROM `cart` WHERE id_users = ?");
+            $count_cart_items->execute([$user_id]);
+            $total_cart_items = $count_cart_items->rowCount();
+         ?>
+         
+         <input name="cari" type="text" placeholder="Search" class="box" required>
+         <button type="submit" name="search_btn" class="fas fa-search" style=" background-color: Transparent;" ></button>
+         
+         <a href="cart.php"><i class="fas fa-shopping-cart"></i><span>(<?= $total_cart_items; ?>)</span></a>
+         <div id="user-btn" class="fas fa-user"></div>
+         <div id="menu-btn" class="fas fa-bars"></div>
+
+      </div>
+      </form>
+      <div class="profile">
+         <?php
+            $select_profile = $conn->prepare("SELECT * FROM `users` WHERE id_users = ?");
+            $select_profile->execute([$user_id]);
+            if($select_profile->rowCount() > 0){
+               $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
+         ?>
+         <p class="nama_user"><?= $fetch_profile['nama_user']; ?></p>
+         <div class="flex">
+            <a href="profile.php" class="btn">Profile</a>
+            <a href="components/user_logout.php" onclick="return confirm('Logout dari website?');" class="delete-btn">Logout</a>
+         </div>
+         <p class="account">
+            <a href="login.php">Login</a> atau
+            <a href="register.php">Register</a>
+         </p> 
+         <?php
+            }else{
+         ?>
+            <p class="name">Login Dahulu!</p>
+            <a href="login.php" class="btn">Login</a>
+         <?php
+          }
+         ?>
+      </div>
+
+   </section>
+
+</header>
+
